@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncStream - Watch Together</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">🟣 SyncStream</h1>
+            <p class="tagline">Premium Watch-Together Experience</p>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h2>Watch Videos Together, Anywhere</h2>
+                <p>Create a room, share the link, and enjoy synchronized viewing with friends</p>
+                
+                <div class="create-room-section">
+                    <div class="input-group">
+                        <input type="url" id="videoUrl" placeholder="Paste YouTube video URL here..." class="video-input">
+                        <button id="createRoomBtn" class="create-btn">Create Room</button>
+                    </div>
+                </div>
+
+                <div id="roomCreated" class="room-created hidden">
+                    <h3>🎉 Room Created Successfully!</h3>
+                    <div class="share-section">
+                        <p>Share this link with your friends:</p>
+                        <div class="share-link-container">
+                            <input type="text" id="shareLink" readonly class="share-link">
+                            <button id="copyLinkBtn" class="copy-btn">Copy Link</button>
+                        </div>
+                        <a href="#" id="joinRoomBtn" class="join-btn">Join Room Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🎬</div>
+                    <h3>Synchronized Playback</h3>
+                    <p>Everyone watches in perfect sync</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💬</div>
+                    <h3>Real-time Chat</h3>
+                    <p>Chat with friends while watching</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Easy Sharing</h3>
+                    <p>Just share a link to invite others</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncStream Room</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="room-container">
+        <!-- Join Modal -->
+        <div id="joinModal" class="modal">
+            <div class="modal-content">
+                <h2>🟣 Join SyncStream Room</h2>
+                <div class="join-form">
+                    <input type="text" id="userName" placeholder="Enter your name..." class="name-input">
+                    <button id="joinBtn" class="join-btn">Join Room</button>
+                </div>
+            </div>
+        </div>
+
+        <header class="room-header">
+            <div class="room-info">
+                <h1 class="logo">🟣 SyncStream</h1>
+                <div class="room-details">
+                    <span class="room-id">Room: <span id="currentRoomId"></span></span>
+                    <span class="participants-count">👥 <span id="participantCount">0</span> watching</span>
+                </div>
+            </div>
+            <div class="user-info">
+                <span id="currentUser"></span>
+                <button id="shareRoomBtn" class="share-btn">Share Room</button>
+            </div>
+        </header>
+
+        <main class="room-main">
+            <div class="video-section">
+                <div class="video-container">
+                    <div id="videoPlayer" class="video-player">
+                        <p class="video-placeholder">Video will load here...</p>
+                    </div>
+                    <div class="video-controls">
+                        <button id="playBtn" class="control-btn">▶️ Play</button>
+                        <button id="pauseBtn" class="control-btn">⏸️ Pause</button>
+                        <span class="video-time">Time: <span id="currentTime">0:00</span></span>
+                        <div class="host-controls" id="hostControls" style="display: none;">
+                            <button id="syncBtn" class="control-btn sync-btn">🔄 Sync All</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-section">
+                <div class="chat-header">
+                    <h3>💬 Chat</h3>
+                    <div class="online-users">
+                        <span id="onlineUsers">Loading...</span>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="system-message">
+                        Welcome to the room! Start chatting with your friends.
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Type your message..." class="chat-input">
+                    <button id="sendBtn" class="send-btn">Send</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Copy Link Modal -->
+    <div id="shareModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Share Room</h3>
+            <p>Copy this link to invite friends:</p>
+            <div class="share-link-container">
+                <input type="text" id="shareRoomLink" readonly class="share-link">
+                <button id="copyRoomLinkBtn" class="copy-btn">Copy</button>
+            </div>
+            <button id="closeShareModal" class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/room.js"></script>
+</body>
+</html>
